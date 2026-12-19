@@ -1,11 +1,12 @@
 # Brewery
 
 A macOS SwiftUI app to inspect and drive an installed [Homebrew](https://brew.sh) setup:
-formulae, casks, taps, outdated and pinned packages, version histories, and daily
-update notifications — without ever touching Homebrew's internals.
+formulae, casks, taps, outdated and pinned packages, version histories, and optional
+background update notifications — without ever touching Homebrew's internals.
 
-**Status:** early personal project (v0.2.2). It works on the author's machine and is
-verified against Homebrew 7.0.11, but it is not polished for general consumption.
+**Status:** early personal project. Download the [latest release](../../releases/latest).
+It works on the author's machine and is verified against Homebrew 7.0.11, but it
+is not polished for general consumption.
 Not affiliated with or endorsed by the Homebrew project.
 
 ## Screenshots
@@ -27,9 +28,10 @@ Not affiliated with or endorsed by the Homebrew project.
 - **Drive actions** — pin/unpin and tap management run as explicit `brew`
   invocations through a single-flight guard (one brew at a time, brew's own error
   wording surfaced verbatim). Nothing installs or uninstalls by itself.
-- **Update notifications** — optional daily background check installed as a
-  LaunchAgent; the same binary doubles as a headless `--check-updates` runner and
-  delivers results through UserNotifications.
+- **Update notifications** — optional hourly checks. Enable the LaunchAgent
+  to check on the hour even when Brewery is closed (or on wake if the Mac was
+  asleep at the scheduled time). The same binary handles `--check-updates`
+  and delivers results through UserNotifications.
 
 ## Requirements
 
