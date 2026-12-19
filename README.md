@@ -27,9 +27,10 @@ Not affiliated with or endorsed by the Homebrew project.
 - **Drive actions** — pin/unpin and tap management run as explicit `brew`
   invocations through a single-flight guard (one brew at a time, brew's own error
   wording surfaced verbatim). Nothing installs or uninstalls by itself.
-- **Update notifications** — optional daily background check installed as a
-  LaunchAgent; the same binary doubles as a headless `--check-updates` runner and
-  delivers results through UserNotifications.
+- **Update notifications** — optional hourly checks. Enable the LaunchAgent
+  to check on the hour even when Brewery is closed (or on wake if the Mac was
+  asleep at the scheduled time). The same binary handles `--check-updates`
+  and delivers results through UserNotifications.
 
 ## Requirements
 
